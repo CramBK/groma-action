@@ -1,6 +1,6 @@
 # groma-action
 
-GitHub Action to install and run [groma](https://github.com/CramBL/groma) for AST-aware pull request summaries and smart labels in Rust, Python, TypeScript and JavaScript repositories.
+GitHub Action to install and run [groma](https://github.com/CramBK/groma) for AST-aware pull request summaries and smart labels in Rust, Python, TypeScript and JavaScript repositories.
 
 - **Fast direct download**: fetches the prebuilt release archive directly from GitHub Releases for Linux (`x86_64`, `aarch64`), macOS (`aarch64`, `x86_64`), and Windows (`x86_64`), caches it in the runner tool cache, and verifies `SHA256SUMS` (with optional `gh attestation verify`).
 - **All-in-one or setup-only**: run `groma run`, fork-safe two-phase `analyze` + `publish`, `validate-config`, or just `setup` to put `groma` on `PATH`.
@@ -41,9 +41,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: CramBL/groma-action@v1
+      - uses: CramBK/groma-action@v1
         with:
-          version: "0.7.0"
+          version: "0.8.4"
 ```
 
 ### Fork-safe two-workflow (`analyze` + `publish`)
@@ -79,10 +79,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: CramBL/groma-action@v1
+      - uses: CramBK/groma-action@v1
         with:
           command: analyze
-          version: "0.7.0"
+          version: "0.8.4"
 ```
 
 **`.github/workflows/groma-publish.yml`** (runs on default branch with write access):
@@ -123,10 +123,10 @@ jobs:
             .github/groma.toml
           sparse-checkout-cone-mode: false
 
-      - uses: CramBL/groma-action@v1
+      - uses: CramBK/groma-action@v1
         with:
           command: publish
-          version: "0.7.0"
+          version: "0.8.4"
 ```
 
 ### Setup only (`setup`)
@@ -134,10 +134,10 @@ jobs:
 Install `groma` onto `PATH` without running a subcommand:
 
 ```yaml
-- uses: CramBL/groma-action@v1
+- uses: CramBK/groma-action@v1
   with:
     command: setup
-    version: "0.7.0"
+    version: "0.8.4"
 ```
 
 ## Inputs
@@ -145,7 +145,7 @@ Install `groma` onto `PATH` without running a subcommand:
 | Input                | Default                  | Description                                                                           |
 | -------------------- | ------------------------ | ------------------------------------------------------------------------------------- |
 | `command`            | `run`                    | `run`, `analyze`, `publish`, `validate-config`, or `setup`.                           |
-| `version`            | `latest`                 | Release version (`0.7.0`, `v0.7.0`, or `latest`).                                     |
+| `version`            | `latest`                 | Release version (`0.8.4`, `v0.8.4`, or `latest`).                                     |
 | `token`              | `${{ github.token }}`    | GitHub token for release API lookups, artifact downloads, and `run`/`publish`.        |
 | `config`             | `""`                     | Path to config file (defaults to `.github/groma.toml` or `.groma.toml`).              |
 | `dry-run`            | `"false"`                | Print planned changes without applying them (`run`, `publish`).                       |
