@@ -15,7 +15,7 @@ inputs:
     default: run
   version:
     description: >-
-      groma release version to install (e.g. `0.7.0`, `v0.7.0`, or `latest`).
+      groma release version to install (e.g. `0.8.4`, `v0.8.4`, or `latest`).
     required: false
     default: latest
   token:

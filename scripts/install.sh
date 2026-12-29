@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly REPO="CramBL/groma"
+readonly REPO="CramBK/groma"
 readonly API_URL="https://api.github.com"
 readonly DOWNLOAD_BASE="https://github.com/${REPO}/releases/download"
 
